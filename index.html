@@ -201,7 +201,7 @@ function open(bytes) {
   albums = head.albums.map((stories, i) => {
     const lead = stories[0];
     let ci = clients.indexOf(lead.c); if (ci < 0) { clients.push(lead.c); ci = clients.length - 1; }
-    const c = PAL[ci % PAL.length];
+    const c = lead.c.startsWith('AARP') ? PAL[0] : PAL[ci % PAL.length];
     const imgs = [];
     stories.forEach((st, si) => st.i.forEach(k => imgs.push({ src: urls[k], si })));
     return { num: pad(i + 1), title: lead.t, client: lead.c, stories, imgs,
