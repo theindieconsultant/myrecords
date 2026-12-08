@@ -76,8 +76,6 @@ header{display:flex;flex-direction:column;align-items:flex-start;gap:18px;paddin
 .disc{position:absolute;left:0;top:50%;width:calc(var(--S) * .96);height:calc(var(--S) * .96);margin-top:calc(var(--S) * -.48);border-radius:50%;
   background:conic-gradient(from 200deg,#C9CCD1,#EEF0F2,#F3C9C4,#F1EDC3,#C6EBEA,#C9C3EE,#E9EBEE,#BFC3C9,#F0D2E6,#D2F0E4,#C9CCD1);
   box-shadow:inset 0 0 0 2px rgba(255,255,255,.7),0 10px 30px rgba(21,23,29,.25);display:flex;align-items:center;justify-content:center}
-.disc svg{position:absolute;inset:0;width:100%;height:100%}
-.disc text{font:500 15px 'IBM Plex Mono',monospace;letter-spacing:3px;fill:var(--black)}
 .hub{width:34%;height:34%;border-radius:50%;background:#8C8F94;box-shadow:inset 0 0 0 14px #B5B8BC,inset 0 0 0 16px #6E7176;display:flex;align-items:center;justify-content:center}
 .hub i{width:33%;height:33%;border-radius:50%;background:#E6DFD5;box-shadow:inset 0 0 0 3px #6E7176}
 .disc.spin{animation:spin 4s linear infinite}
@@ -89,20 +87,18 @@ header{display:flex;flex-direction:column;align-items:flex-start;gap:18px;paddin
 .cdplay:hover .tip,.cdplay:focus-within .tip{opacity:1}
 .case{position:relative;z-index:2;width:var(--S);height:var(--S);box-shadow:0 30px 60px rgba(21,23,29,.4)}
 .close{position:absolute;top:-20px;right:-20px;z-index:4;width:44px;height:44px;border-radius:50%;border:0;background:var(--neon);color:var(--black);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 14px rgba(21,23,29,.3)}
-.insert{height:100%;background:#0B0C0F;color:var(--cream);padding:20px 26px 22px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
-.ihead{flex:0 0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;font:11px 'IBM Plex Mono',monospace;letter-spacing:.2em;text-transform:uppercase}
-.ihead span:last-child{text-align:right}
-.dots{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;max-width:260px}
-.dots button{width:11px;height:11px;padding:0;border-radius:50%;border:1.5px solid var(--cream);background:transparent;cursor:pointer}
-.dots button.on{background:var(--neon);border-color:var(--neon)}
-.insert h2{flex:0 0 auto;margin:0;font-size:24px;line-height:1;letter-spacing:-.01em;text-transform:uppercase;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.shot{position:relative;flex:0 0 auto;align-self:center;width:calc(var(--S) * .5);height:calc(var(--S) * .5);background:var(--black);overflow:hidden}
-.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
-.shot img.on{opacity:1}
-.notes{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:6px}
-.notes .k{font:11px 'IBM Plex Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--neon)}
-.notes b{font:800 17px/1.15 'Bricolage Grotesque',sans-serif}
-.notes p{margin:0;flex:1 1 0;min-height:0;overflow-y:auto;padding-right:6px;font-size:13.5px;line-height:1.55;color:#D9D6CF;white-space:pre-line}
+.art{position:absolute;inset:0;overflow:hidden;background:#0B0C0F}
+.art img{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;opacity:0;filter:contrast(1.32) saturate(1.5) brightness(1.02);transition:opacity 2.4s ease;transform:scale(1.02);animation:drift 14s ease-in-out infinite alternate}
+.art img.on{opacity:1}
+@keyframes drift{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.1) translate(-1.5%,1%)}}
+.art .wash{position:absolute;inset:0;mix-blend-mode:color;opacity:.82;pointer-events:none}
+.art .tint{position:absolute;inset:0;mix-blend-mode:hard-light;opacity:.42;pointer-events:none}
+.art .bloom{position:absolute;inset:0;mix-blend-mode:screen;pointer-events:none;background:radial-gradient(70% 60% at 18% 12%,rgba(255,255,255,.92),rgba(255,255,255,.35) 38%,transparent 70%)}
+.art .dotsfx{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.55;background-image:radial-gradient(circle,rgba(11,12,15,.95) 0 1.4px,transparent 2.1px);background-size:6px 6px;-webkit-mask-image:radial-gradient(85% 85% at 60% 70%,#000 20%,transparent 75%);mask-image:radial-gradient(85% 85% at 60% 70%,#000 20%,transparent 75%)}
+.art .burn{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 90px rgba(11,12,15,.55),inset 0 0 18px rgba(11,12,15,.5)}
+.art svg.grain{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:overlay;opacity:.45;pointer-events:none}
+.art .tags{position:absolute;inset:0 0 auto 0;display:flex;justify-content:space-between;padding:18px 22px;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:#F7F5F0;mix-blend-mode:difference;pointer-events:none}
+@media (prefers-reduced-motion: reduce){.art img{animation:none;transition:none}}
 @media (prefers-reduced-motion: reduce){.disc.spin{animation:none}.sp,.shot img{transition:none}}
 </style>
 </head>
@@ -158,9 +154,9 @@ header{display:flex;flex-direction:column;align-items:flex-start;gap:18px;paddin
 </div>
 
 <div class="scrim" id="scrim" hidden>
-  <div class="album" role="dialog" aria-modal="true" aria-labelledby="popTitle">
+  <div class="album" role="dialog" aria-modal="true" aria-labelledby="art">
     <div class="disc" id="disc" aria-hidden="true">
-      <svg viewBox="0 0 620 620"><defs><path id="ring" d="M310,310 m-272,0 a272,272 0 1,1 544,0 a272,272 0 1,1 -544,0"/></defs><text><textPath href="#ring" id="ringText"></textPath></text></svg>
+      
       <div class="hub"><i></i></div>
     </div>
     <div class="cdplay">
@@ -171,15 +167,15 @@ header{display:flex;flex-direction:column;align-items:flex-start;gap:18px;paddin
       <button class="close" id="closeBtn" aria-label="Close">
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 3l10 10M13 3L3 13"/></svg>
       </button>
-      <div class="insert">
-        <div class="ihead"><span>HLUX Records</span><div class="dots" id="dots"></div><span id="popNo"></span></div>
-        <h2 class="display" id="popTitle"></h2>
-        <div class="shot" id="shot"></div>
-        <div class="notes">
-          <span class="k" id="trackLine"></span>
-          <b id="storyTitle"></b>
-          <p id="storyText"></p>
-        </div>
+      <div class="art" id="art">
+        <div id="shot"></div>
+        <div class="wash" id="wash"></div>
+        <div class="tint" id="tint"></div>
+        <div class="bloom"></div>
+        <div class="dotsfx"></div>
+        <svg class="grain" aria-hidden="true"><filter id="grainf"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#grainf)"/></svg>
+        <div class="burn"></div>
+        <div class="tags"><span>HLUX Records</span><span id="popNo"></span></div>
       </div>
     </div>
   </div>
@@ -191,6 +187,7 @@ const PLAY = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"
 const PAUSE = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M5 4h3.5v12H5zM11.5 4H15v12h-3.5z" fill="currentColor"/></svg>';
 const PAL = [['#D5F53C','#15171D','#A9C51F'],['#15171D','#EBE8E1','D'],['#F08A7A','#15171D','#C9604F'],['#B8543F','#F7F5F0','D'],['#2C303B','#EBE8E1','D'],['#9A9EAB','#15171D','#737785'],['#E6F59E','#15171D','#BFD064'],['#C9C5BC','#15171D','#A29D92'],['#F7F5F0','#15171D','#D6D2C7'],['#1C1F27','#D5F53C','D']];
 const W = [30, 36, 28, 40, 32, 34, 26, 38], H = [272, 290, 264, 296, 282];
+const WASH = [['#E0344A','#2BB3A3','#4B2FBF'],['#D5F53C','#F08A7A','#2F4BFF'],['#C2185B','#1E9BD7','#6BCB3A'],['#FF7A1A','#2BB3A3','#3F2B96'],['#F08A7A','#4B2FBF','#D5F53C']];
 const pad = n => String(n).padStart(2, '0');
 
 let albums = [], sel = 6, at = 0, song = false, timer = null, lastFocus = null;
@@ -244,19 +241,15 @@ function openPop() {
   const a = albums[sel]; at = 0; setSong(false);
   lastFocus = document.activeElement;
   $('popNo').textContent = 'No. ' + a.num;
-  $('popTitle').textContent = a.title;
-  $('ringText').textContent = `${a.client}  ●  ${a.title}  ●  HLUX No. ${a.num}  ●  `.toUpperCase().repeat(3);
-  $('shot').innerHTML = ''; $('dots').innerHTML = '';
+  $('art').setAttribute('aria-label', `${a.client}: ${a.title}`);
+  const w = WASH[sel % WASH.length];
+  $('wash').style.background = `radial-gradient(95% 85% at 0% 100%, ${w[0]}, transparent 72%), radial-gradient(90% 85% at 100% 0%, ${w[1]}, transparent 72%), radial-gradient(90% 90% at 100% 100%, ${w[2]}, transparent 78%), ${w[1]}`;
+  $('tint').style.background = `radial-gradient(60% 55% at 12% 78%, ${w[0]}, transparent 70%), radial-gradient(55% 55% at 88% 82%, ${w[2]}, transparent 70%)`;
+  $('shot').innerHTML = '';
   a.imgs.forEach((im, k) => {
     const img = document.createElement('img');
     img.src = im.src; img.alt = `${a.stories[im.si].t} (image ${k + 1} of ${a.imgs.length})`;
     $('shot').appendChild(img);
-    if (a.imgs.length > 1) {
-      const d = document.createElement('button');
-      d.setAttribute('aria-label', `Show image ${k + 1} of ${a.imgs.length}`);
-      d.onclick = () => { show(k); restart(); };
-      $('dots').appendChild(d);
-    }
   });
   show(0);
   $('scrim').hidden = false; document.body.style.overflow = 'hidden';
@@ -264,22 +257,14 @@ function openPop() {
   restart();
 }
 function show(k) {
-  const a = albums[sel]; at = k;
+  at = k;
   [...$('shot').children].forEach((im, j) => im.classList.toggle('on', j === k));
-  [...$('dots').children].forEach((d, j) => d.classList.toggle('on', j === k));
-  const si = a.imgs[k].si, st = a.stories[si];
-  $('trackLine').textContent = `Track ${si + 1} of ${a.stories.length} · ${a.client}`;
-  $('storyTitle').textContent = st.t;
-  if ($('storyText').dataset.si !== String(si) || $('storyText').dataset.al !== a.num) {
-    $('storyText').textContent = st.x; $('storyText').scrollTop = 0;
-    $('storyText').dataset.si = si; $('storyText').dataset.al = a.num;
-  }
 }
 function restart() {
   clearInterval(timer);
   const a = albums[sel];
   if (a.imgs.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches)
-    timer = setInterval(() => show((at + 1) % a.imgs.length), 3500);
+    timer = setInterval(() => show((at + 1) % a.imgs.length), 5000);
 }
 function closePop() {
   clearInterval(timer); setSong(false);
