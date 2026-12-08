@@ -292,7 +292,7 @@ $('footPlay').onclick = openPop;
 $('shuffle').onclick = () => select(Math.floor(Math.random() * albums.length));
 
 (async () => {
-  try { open(new Uint8Array(await (await fetch('records.dat')).arrayBuffer())); }
+  try { open(new Uint8Array(await (await fetch('records.dat', { cache: 'no-cache' })).arrayBuffer())); }
   catch (err) { $('loading').textContent = 'Couldn’t load the records. Refresh to try again.'; console.error(err); }
 })();
 </script>
