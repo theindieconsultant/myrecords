@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/hlux-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Caveat:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,700&family=Homemade+Apple&family=Space+Mono:wght@700&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
 :root{--black:#15171D;--bar:#1C1F27;--line:#2C303B;--cream:#EBE8E1;--muted:#9A9EAB;--neon:#D5F53C;--coral:#F08A7A;--S:min(780px,calc(100vh - 48px),calc(100vw - 280px))}
 *{box-sizing:border-box}
@@ -100,6 +100,64 @@ header{display:flex;flex-direction:column;align-items:flex-start;gap:18px;paddin
 .art .tags{position:absolute;inset:0 0 auto 0;display:flex;justify-content:space-between;padding:18px 22px;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:#F7F5F0;mix-blend-mode:difference;pointer-events:none}
 @media (prefers-reduced-motion: reduce){.art img{animation:none;transition:none}}
 @media (prefers-reduced-motion: reduce){.disc.spin{animation:none}.sp,.shot img{transition:none}}
+
+/* ================= corkboard skin ================= */
+:root{--paper:#fbfaf6;--ink:#1d1c1f;--red:#d8262d;--blue:#1f5fc8;--yellow:#f2c21b;--dymo:#245c57;
+ --torn:polygon(0 6%,5% 0,11% 5%,18% 1%,26% 6%,34% 0,42% 5%,50% 1%,58% 6%,66% 0,74% 5%,82% 1%,90% 6%,96% 0,100% 5%,99% 50%,100% 94%,94% 100%,87% 95%,79% 100%,71% 94%,63% 99%,55% 94%,47% 100%,39% 95%,31% 100%,23% 94%,15% 99%,7% 94%,0 100%,1% 50%)}
+html,body{background:#c8965f url(assets/cork.webp) 0 0/512px;font-family:'DM Sans',sans-serif}
+.page{box-shadow:inset 0 0 120px rgba(70,35,5,.35)}
+.mono,.loading{font-family:'Special Elite',monospace}
+.loading{color:var(--ink);font-size:16px;letter-spacing:0;text-transform:none}
+.pin{position:absolute;z-index:5;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.85) 0 14%,transparent 30%),radial-gradient(circle,var(--c,var(--red)) 0 62%,color-mix(in srgb,var(--c,var(--red)) 70%,#000) 100%);box-shadow:3px 5px 4px rgba(40,20,0,.45);pointer-events:none}
+header{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:22px 56px 10px}
+.backlink{position:relative;padding:10px 20px 12px;background:var(--paper);clip-path:var(--torn);font:16px/1 'Special Elite',monospace;text-decoration:none;transform:rotate(-1.5deg);filter:drop-shadow(0 3px 3px rgba(40,20,0,.3))}
+.backlink .pin{left:-4px;top:-2px}
+.backlink:hover,.backlink:focus-visible{font-weight:400;background:linear-gradient(transparent 60%,var(--neon) 60% 90%,transparent 90%),var(--paper)}
+.brand{padding:8px 18px 10px;background:var(--paper);clip-path:var(--torn);transform:rotate(2deg);filter:drop-shadow(0 3px 3px rgba(40,20,0,.3))}
+.brand .mark{width:34px;height:36px}
+.brand b{font:20px/1.3 'Homemade Apple',cursive}
+.brand small{font:13px 'Special Elite',monospace;letter-spacing:0;text-transform:none;color:#46424a}
+.hero{display:flex;flex-direction:column;align-items:center;padding:10px 40px 0}
+.dymo{display:inline-block;padding:8px 16px 9px;background:linear-gradient(#2c6a64,var(--dymo));color:#f4f8f6;font:700 20px/1 'Space Mono',monospace;letter-spacing:.08em;border-radius:3px;box-shadow:0 3px 6px rgba(0,0,0,.22);transform:rotate(-3deg);clip-path:polygon(0 0,100% 0,98.5% 50%,100% 100%,0 100%,1.5% 50%)}
+.hero h1{margin-top:10px;font-size:clamp(70px,11vw,170px);line-height:1;letter-spacing:-.02em;text-transform:none;white-space:nowrap;display:flex;gap:.2em;align-items:baseline}
+.hero h1 .hi{padding:.05em .25em .15em;background:var(--paper);clip-path:var(--torn);font:400 .62em/1.3 'Homemade Apple',cursive;color:var(--ink);transform:rotate(-4deg);filter:drop-shadow(0 6px 6px rgba(40,20,0,.35))}
+.hero h1 .indie{background:none;padding:0;font:1em/1 'Archivo Black',sans-serif;color:var(--neon);-webkit-text-stroke:3px var(--ink);paint-order:stroke;text-shadow:6px 6px 0 var(--ink);transform:rotate(2deg)}
+.hint{margin:6px 0 0;font:700 24px 'Caveat',cursive;color:var(--ink);transform:rotate(-2deg)}
+.shelf-wrap{margin-top:-30px}
+.post{width:0}
+.shelf-row{height:400px}
+.cover{flex-basis:250px;height:290px;padding:22px;clip-path:none;box-shadow:0 18px 26px rgba(40,20,0,.45),inset 0 0 0 8px var(--paper)}
+.cover .cpin{left:calc(50% - 11px);top:4px;--c:var(--blue)}
+.cover img{opacity:.3}
+.cover-top{font:13px 'Special Elite',monospace;letter-spacing:0;text-transform:none;padding:6px 4px 0}
+.cover-no{font-family:'Archivo Black',sans-serif;font-size:66px;font-stretch:normal;line-height:.85;text-transform:none;padding-left:4px}
+.cover-foot b{font:18px/1.1 'Archivo Black',sans-serif}
+.cover-foot small{font:16px 'Caveat',cursive;font-weight:700}
+.cover-foot>div{padding:6px 10px 8px;background:var(--paper);clip-path:var(--torn);margin:0 0 4px 4px}
+.play{background:var(--ink);box-shadow:3px 4px 0 rgba(40,20,0,.35)}
+.sp{box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 3px 0 0 rgba(255,255,255,.22),2px 6px 6px rgba(40,20,0,.35)}
+.sp .t{font:15px 'Archivo Black',sans-serif;font-stretch:normal;letter-spacing:.02em}
+.sp .n{font:11px 'Special Elite',monospace}
+.lip{position:relative;height:30px;border:0;border-radius:3px;background:linear-gradient(#b47b47,#8f5c30 60%,#6f4422);box-shadow:0 12px 16px rgba(40,20,0,.45),inset 0 2px 0 rgba(255,255,255,.25);
+ background-image:repeating-linear-gradient(90deg,transparent 0 37px,rgba(60,30,10,.18) 37px 39px,transparent 39px 91px),linear-gradient(#b47b47,#8f5c30 60%,#6f4422)}
+.screw{position:absolute;top:9px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#eee,#8a8a8a);box-shadow:0 1px 1px rgba(0,0,0,.5)}
+.screw::after{content:"";position:absolute;left:2px;right:2px;top:5px;height:2px;background:#555;transform:rotate(35deg)}
+.screw.l{left:16px}.screw.r{right:16px}
+.band{position:relative;align-self:center;height:auto;margin-top:22px;padding:10px 22px 12px;background:var(--paper);clip-path:var(--torn);color:var(--ink);font:16px 'Special Elite',monospace;letter-spacing:0;text-transform:none;transform:rotate(-1deg);filter:drop-shadow(0 3px 3px rgba(40,20,0,.3))}
+.band .pin{position:absolute;left:-4px;top:-3px;width:22px;height:22px;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.85) 0 14%,transparent 30%),radial-gradient(circle,var(--yellow) 0 62%,#a88512 100%)}
+.foot p{padding:14px 18px;background:var(--paper);clip-path:polygon(1% 3%,99% 0,100% 97%,2% 100%);font:700 21px/1.35 'Caveat',cursive;color:var(--ink);transform:rotate(-1deg);filter:drop-shadow(0 4px 4px rgba(40,20,0,.3))}
+.btn-line,.btn-dark{border:2px solid var(--ink);font:17px 'Archivo Black',sans-serif;letter-spacing:0;text-transform:none;box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.btn-line{background:var(--paper);transform:rotate(1.5deg)}
+.btn-dark{background:var(--neon);color:var(--ink);transform:rotate(-1.5deg)}
+.btn-line:hover,.btn-dark:hover{transform:rotate(0) translate(-1px,-1px);box-shadow:6px 6px 0 var(--ink)}
+.scrim{background:rgba(120,80,40,.35) url(assets/cork.webp) 0 0/512px;background-blend-mode:multiply}
+.case{padding:10px;background:var(--paper);box-shadow:0 30px 60px rgba(40,20,0,.5)}
+.case .art{inset:10px}
+.casepin{left:calc(50% - 11px);top:-8px;z-index:6;--c:var(--red)}
+.close{background:var(--paper);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.tip{background:var(--paper);color:var(--ink);font:16px/1.35 'DM Sans',sans-serif;clip-path:var(--torn);padding:16px 16px 18px}
+.tip b{color:var(--ink);background:var(--neon)}
+@media (max-width:700px){header{padding:16px 18px 8px;gap:12px}.hero{padding:6px 16px 0}.hero h1{font-size:15vw}.hint{font-size:20px}.foot{padding:24px 18px 34px}}
 </style>
 </head>
 <body>
@@ -108,15 +166,17 @@ header{display:flex;flex-direction:column;align-items:flex-start;gap:18px;paddin
 
 <div class="page" id="page" hidden>
   <header>
-    <a class="backlink" href="https://theindieconsultant.github.io/mywork/">← Back to slideshow view</a>
+    <a class="backlink" href="https://theindieconsultant.github.io/mywork/"><i class="pin" aria-hidden="true"></i>← back to the slide show</a>
     <div class="brand">
       <div class="mark" role="img" aria-label="HLUX"></div>
-      <div><b>Heatherlee Nguyen</b><small>The indie consultant</small></div>
+      <div><b>Heatherlee Nguyen</b><small>the indie consultant</small></div>
     </div>
   </header>
 
   <div class="hero">
-    <h1 class="display">Hello <span>Indie</span></h1>
+    <span class="dymo">HLUX RECORDS</span>
+    <h1 class="display"><span class="hi">Hello,</span> <span class="indie">Indie</span></h1>
+    <p class="hint">pick a record off the shelf</p>
   </div>
 
   <div class="shelf-wrap">
@@ -124,7 +184,7 @@ header{display:flex;flex-direction:column;align-items:flex-start;gap:18px;paddin
       <div class="post" aria-hidden="true"></div>
       <div class="shelf-mid">
         <div class="shelf-row">
-          <div class="cover">
+          <div class="cover"><i class="pin cpin" aria-hidden="true"></i>
             <img id="coverImg" alt="">
             <div class="cover-top"><span>Face out</span><span id="coverCat"></span></div>
             <span class="cover-no display" id="coverNo"></span>
@@ -137,8 +197,8 @@ header{display:flex;flex-direction:column;align-items:flex-start;gap:18px;paddin
           </div>
           <div class="spines" id="spines"></div>
         </div>
-        <div class="band"><i aria-hidden="true"></i><span>Private collection · case studies</span></div>
-        <div class="lip" aria-hidden="true"></div>
+        <div class="lip" aria-hidden="true"><i class="screw l"></i><i class="screw r"></i></div>
+        <div class="band"><i class="pin" aria-hidden="true"></i><span>private collection · case studies</span></div>
       </div>
       <div class="post" aria-hidden="true"></div>
     </div>
@@ -163,7 +223,7 @@ header{display:flex;flex-direction:column;align-items:flex-start;gap:18px;paddin
       <button class="play" id="songBtn" aria-label="Play a song snippet that reminds me of this project"></button>
       <span class="tip" role="tooltip"><b>Do you like music?</b> Hit play to hear a Song Snippet that reminds me of this project.</span>
     </div>
-    <div class="case">
+    <div class="case"><i class="pin casepin" aria-hidden="true"></i>
       <button class="close" id="closeBtn" aria-label="Close">
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 3l10 10M13 3L3 13"/></svg>
       </button>
